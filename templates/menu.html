@@ -1,14 +1,27 @@
 <ul class="nav flex-column">
     <li class="nav-item">
-        <a href="{% url "index" %}" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
+        <a href="{% url 'index' %}" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
     </li>
+
+    <li class="nav-item">
+        <a href="{% url 'dia_semana' 3 %}" class="nav-link"><i class="fas fa-calendar"></i> <span>Dia da Semana</span></a>
+    </li>
+
+    <li class="nav-item">
+        <a href="{% url 'perfil' 'Samuel' %}" class="nav-link"><i class="fas fa-user"></i> <span>Perfil</span></a>
+    </li>
+
+    <li class="nav-item">
+        <a href="{% url 'exibir_item' 5 %}" class="nav-link"><i class="fas fa-box"></i> <span>Item</span></a>
+    </li>
+
     <li class="nav-item">
         <a href="#" class="nav-link"><i class="fas fa-chart-bar"></i> <span>Cadastro</span></a>
         <ul class="submenu nav flex-column">
             <li class="nav-item">
                 <a href="#" class="nav-link">Categorias</a>
             </li>
-            
+
             <li class="nav-item">
                 <a href="#" class="nav-link">Produtos</a>
             </li>
@@ -20,6 +33,7 @@
             </li>
         </ul>
     </li>
+
     <!--
     <li class="nav-item">
         <a href="#" class="nav-link"><i class="fas fa-users"></i> <span>Clientes</span></a>
@@ -33,6 +47,7 @@
         </ul>
     </li>
     -->
+
     <li class="nav-item">
         <a href="#" class="nav-link"><i class="fas fa-cogs"></i> <span>Settings</span></a>
         <ul class="submenu nav flex-column">
