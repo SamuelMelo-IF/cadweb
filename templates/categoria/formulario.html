@@ -1,8 +1,11 @@
+
 {% extends 'base.html' %}
 
-{% block content %}
+{% block titulo_conteudo %}
+    Formulário de Categoria
+{% endblock titulo_conteudo %}
 
-<h2>Formulário de Categoria</h2>
+{% block conteudo %}
 
 <form method="post">
     {% csrf_token %}
@@ -14,4 +17,4 @@
     </button>
 </form>
 
-{% endblock %}
+{% endblock conteudo %}

@@ -1,52 +1,54 @@
 {% extends 'base.html' %}
 
+{% block titulo_conteudo %} Listagem de Categoria {% endblock %}
 
-{% block titulo_conteudo  %} Listagem de Categoria {% endblock %}
+{% block conteudo %}
 
+<a href="{% url 'form_categoria' %}" class="btn btn-primary">
+    Nova Categoria
+</a>
 
-{% block conteudo  %}  
-
-
-<button onclick="location.href=''"  class="btn btn-primary">Nova Categoria </button>
-
-
-<button onclick="location.href=''"  class="btn btn-primary">Recarregar </button>
-
+<button type="button" onclick="window.location.reload()" class="btn btn-primary">
+    Recarregar
+</button>
 
 <table style="margin-top:15px" class="table table-bordered table-hover">
     <thead class="thead-dark">
-
-
         <tr>
             <th scope="col">ID</th>
             <th scope="col">Descrição</th>
             <th scope="col">Ordem</th>
-            <th scope="col">Ações</th>  
+            <th scope="col">Ações</th>
         </tr>
     </thead>
-    
+
     <tbody>
         {% for item in lista %}
         <tr>
-            <td>{{item.id}}</td>
-            <td> {{item.nome}} </td>
-            <td> {{item.ordem}} </td>
-            <td> 
-                <button onclick="location='#'" class="btn btn-info">Detalhes </button>
-                <button onclick="location='#'"  class="btn btn-warning">Alterar </button>
-                <a href="#" class="btn btn-danger" 
-                onclick="return confirm('Tem certeza que deseja remover este registro?');">Excluir</a>
-            </td> 
+            <td>{{ item.id }}</td>
+            <td>{{ item.nome }}</td>
+            <td>{{ item.ordem }}</td>
+
+            <td>
+                <a href="{% url 'detalhes_categoria' item.id %}" class="btn btn-info">
+                    Detalhes
+                </a>
+
+                <a href="{% url 'editar_categoria' item.id %}" class="btn btn-warning">
+                    Alterar
+                </a>
+
+                <form method="post"
+                      action="{% url 'remover_categoria' item.id %}"
+                      style="display:inline"
+                      onsubmit="return confirm('Tem certeza que deseja remover esta categoria?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Excluir</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
-     </tbody>
-
-
+    </tbody>
 </table>
-
-
-   
-      
-
 
 {% endblock %}
