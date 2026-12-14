@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %}
+    Detalhes do Produto
+{% endblock %}
+
+{% block conteudo %}
+
+<h3>Detalhes do Produto</h3>
+
+<p><strong>ID:</strong> {{ produto.id }}</p>
+
+<p><strong>Nome:</strong> {{ produto.nome }}</p>
+
+<p><strong>Preço:</strong> R$ {{ produto.preco }}</p>
+
+<p><strong>Categoria:</strong> {{ produto.categoria }}</p>
+
+{% if produto.img_base64 %}
+    <p><strong>Imagem:</strong></p>
+
+    <img src="{{ produto.img_base64 }}"
+         alt="{{ produto.nome }}"
+         style="max-width: 300px; max-height: 300px;">
+{% else %}
+    <p>Este produto não possui imagem cadastrada.</p>
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'produto' %}" class="btn btn-primary">
+    Voltar
+</a>
+
+<a href="{% url 'editar_produto' produto.id %}"
+   class="btn btn-warning">
+    Editar
+</a>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %}
+    Formulário de Produto
+{% endblock %}
+
+{% block conteudo %}
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <fieldset>
+        <div class="mb-3">
+            <label for="imagem" class="form-label">Imagem:</label>
+
+            <input type="file"
+                   id="imagem"
+                   class="img_upload form-control"
+                   data-hidden="#id_img_base64"
+                   accept="image/*">
+        </div>
+
+        <canvas id="imageCanvas"
+                width="200"
+                height="200"
+                style="border: 1px solid #ccc; max-width: 100%;">
+        </canvas>
+    </fieldset>
+
+    <br>
+
+    <button class="btn btn-primary" type="submit">
+        Salvar
+    </button>
+
+    <a href="{% url 'produto' %}" class="btn btn-secondary">
+        Voltar
+    </a>
+</form>
+
+{% endblock %}
+
+{% block javascript %}
+
+<script>
+$(document).ready(function() {
+
+    // Inicializa a imagem já cadastrada
+    $('.img_init').each(function() {
+        const initialImageBase64 = $(this).val();
+        const target_canvas = $($(this).data('canvas'))[0];
+
+        if (initialImageBase64) {
+            loadImage(initialImageBase64, target_canvas);
+        }
+    });
+
+    // Evento acionado quando uma nova imagem é selecionada
+    $('.img_upload').on('change', function(event) {
+
+        const imagemInput = this.files[0];
+        const hidden = $($(this).data('hidden'));
+
+        if (imagemInput) {
+
+            if (!imagemInput.type.startsWith('image/')) {
+                alert('Selecione um arquivo de imagem.');
+                this.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+
+                const imageBase64 = e.target.result;
+
+                hidden.val(imageBase64);
+
+                const canvas = document.getElementById('imageCanvas');
+
+                loadImage(imageBase64, canvas);
+            };
+
+            reader.readAsDataURL(imagemInput);
+        }
+    });
+
+});
+
+// Carrega a imagem no canvas
+function loadImage(imageBase64, canvas) {
+
+    const img = new Image();
+
+    img.onload = function() {
+
+        const ctx = canvas.getContext('2d');
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const scale = Math.min(
+            canvas.width / img.width,
+            canvas.height / img.height
+        );
+
+        const width = img.width * scale;
+        const height = img.height * scale;
+
+        const x = (canvas.width - width) / 2;
+        const y = (canvas.height - height) / 2;
+
+        ctx.drawImage(img, x, y, width, height);
+    };
+
+    img.src = imageBase64;
+}
+</script>
+
+{% endblock %}

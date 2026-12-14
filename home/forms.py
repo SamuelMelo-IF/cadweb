@@ -1,6 +1,13 @@
+
 from datetime import date
 from django import forms
-from .models import Cliente
+from .models import Categoria, Cliente, Produto
+
+
+class CategoriaForm(forms.ModelForm):
+    class Meta:
+        model = Categoria
+        fields = ['nome', 'ordem']
 
 
 class ClienteForm(forms.ModelForm):
@@ -8,10 +15,19 @@ class ClienteForm(forms.ModelForm):
         model = Cliente
         fields = ['nome', 'cpf', 'datanasc']
         widgets = {
-            'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome'}),
-            'cpf': forms.TextInput(attrs={'class': 'cpf form-control', 'placeholder': 'C.P.F'}),
+            'nome': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nome'
+            }),
+            'cpf': forms.TextInput(attrs={
+                'class': 'cpf form-control',
+                'placeholder': 'C.P.F'
+            }),
             'datanasc': forms.DateInput(
-                attrs={'class': 'data form-control', 'placeholder': 'Data de Nascimento'},
+                attrs={
+                    'class': 'data form-control',
+                    'placeholder': 'Data de Nascimento'
+                },
                 format='%d/%m/%Y',
             ),
         }
@@ -22,8 +38,43 @@ class ClienteForm(forms.ModelForm):
 
     def clean_datanasc(self):
         datanasc = self.cleaned_data['datanasc']
+
         if datanasc > date.today():
             raise forms.ValidationError(
                 "A data de nascimento não pode ser maior que a data atual."
             )
+
         return datanasc
+
+
+class ProdutoForm(forms.ModelForm):
+
+    class Meta:
+        model = Produto
+        fields = ['nome', 'preco', 'categoria', 'img_base64']
+
+        widgets = {
+            'categoria': forms.Select(attrs={
+                'class': 'form-control'
+            }),
+
+            'nome': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nome'
+            }),
+
+            'img_base64': forms.HiddenInput(
+                attrs={'class': 'img_init', 'data-canvas': '#imageCanvas'}
+            ),
+
+            'preco': forms.TextInput(attrs={
+                'class': 'money form-control',
+                'maxlength': 50,
+                'placeholder': '0.000,00'
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super(ProdutoForm, self).__init__(*args, **kwargs)
+        self.fields['preco'].localize = True
+        self.fields['preco'].widget.is_localized = True
