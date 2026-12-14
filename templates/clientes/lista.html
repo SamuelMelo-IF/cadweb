@@ -10,14 +10,18 @@
       <tr><th>Nome</th><th>C.P.F</th><th>Data de Nascimento</th><th>Ações</th></tr>
     </thead>
     <tbody>
-      {% for c in clientes %}
+      {% for c in lista %}
       <tr>
         <td>{{ c.nome }}</td>
         <td>{{ c.cpf }}</td>
         <td>{{ c.datanascimento }}</td>
-        <td>
+        <td class="d-flex gap-1">
           <a class="btn btn-warning btn-sm" href="{% url 'editar_cliente' c.id %}">Editar</a>
-          <a class="btn btn-danger btn-sm" href="{% url 'remover_cliente' c.id %}">Remover</a>
+          <form method="post" action="{% url 'remover_cliente' c.id %}"
+                onsubmit="return confirm('Remover este cliente?')">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">Remover</button>
+          </form>
         </td>
       </tr>
       {% endfor %}
