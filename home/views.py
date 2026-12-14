@@ -9,6 +9,8 @@ def index(request):
     return render(request, 'index.html')
 
 
+################################ CATEGORIA ################################
+
 def categoria(request):
     contexto = {
         'lista': Categoria.objects.all().order_by('-id'),
@@ -65,3 +67,53 @@ def detalhes_categoria(request, id):
     }
 
     return render(request, 'categoria/detalhes.html', contexto)
+
+
+################################ CLIENTE ################################
+
+def cliente(request):
+    contexto = {
+        'lista': Cliente.objects.all().order_by('-id'),
+    }
+    return render(request, 'cliente/lista.html', contexto)
+
+
+def form_cliente(request):
+    if request.method == 'POST':
+        form = ClienteForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('cliente')
+
+    else:
+        form = ClienteForm()
+
+    contexto = {
+        'form': form,
+    }
+
+    return render(request, 'cliente/formulario.html', contexto)
+
+
+def editar_cliente(request, id):
+    cliente = get_object_or_404(Cliente, pk=id)
+
+    if request.method == 'POST':
+        form = ClienteForm(request.POST, instance=cliente)
+
+        if form.is_valid():
+            form.save()
+            return redirect('cliente')
+
+    else:
+        form = ClienteForm(instance=cliente)
+
+    return render(request, 'cliente/formulario.html', {'form': form})
+
+
+@require_POST
+def remover_cliente(request, id):
+    cliente = get_object_or_404(Cliente, pk=id)
+    cliente.delete()
+    return redirect('cliente')
