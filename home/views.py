@@ -2,8 +2,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 
-from .models import *
-from .forms import *
+from .models import Categoria, Cliente, Produto, Estoque
+from .forms import CategoriaForm, ClienteForm, ProdutoForm, EstoqueForm
 
 
 def index(request):
@@ -110,9 +110,19 @@ def remover_cliente(request, id):
 ################################ PRODUTO ################################
 
 def produto(request):
+    lista = Produto.objects.all().order_by('-id')
+
+    # Garante que todos os produtos tenham um registro de estoque.
+    for item in lista:
+        Estoque.objects.get_or_create(
+            produto=item,
+            defaults={'qtde': 0}
+        )
+
     contexto = {
-        'lista': Produto.objects.all().order_by('-id'),
+        'lista': lista,
     }
+
     return render(request, 'produto/lista.html', contexto)
 
 
@@ -121,7 +131,14 @@ def form_produto(request):
         form = ProdutoForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            produto = form.save()
+
+            # Cria o estoque inicial do produto.
+            Estoque.objects.get_or_create(
+                produto=produto,
+                defaults={'qtde': 0}
+            )
+
             return redirect('produto')
     else:
         form = ProdutoForm()
@@ -157,6 +174,12 @@ def remover_produto(request, id):
 def detalhes_produto(request, id):
     produto = get_object_or_404(Produto, pk=id)
 
+    # Garante que o produto tenha um registro de estoque.
+    Estoque.objects.get_or_create(
+        produto=produto,
+        defaults={'qtde': 0}
+    )
+
     contexto = {'produto': produto}
     return render(request, 'produto/detalhes.html', contexto)
 
@@ -166,7 +189,11 @@ def detalhes_produto(request, id):
 def ajustar_estoque(request, id):
     produto = get_object_or_404(Produto, pk=id)
 
-    estoque = produto.estoque
+    # Busca o estoque ou cria um registro com quantidade inicial zero.
+    estoque, criado = Estoque.objects.get_or_create(
+        produto=produto,
+        defaults={'qtde': 0}
+    )
 
     if request.method == 'POST':
         form = EstoqueForm(request.POST, instance=estoque)

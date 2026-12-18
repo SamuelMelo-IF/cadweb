@@ -41,15 +41,6 @@ class Produto(models.Model):
     def __str__(self):
         return self.nome
 
-    @property
-    def estoque(self):
-        estoque_item, flag_created = Estoque.objects.get_or_create(
-            produto=self,
-            defaults={'qtde': 0}
-        )
-        print(flag_created)
-        return estoque_item
-
 
 class Estoque(models.Model):
     produto = models.OneToOneField(
