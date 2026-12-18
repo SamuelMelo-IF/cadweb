@@ -7,119 +7,77 @@
 
 {% block conteudo %}
 
-<div class="container">
-    <h3>Autocomplete com AJAX</h3>
+<h5>Autocomplete com AJAX</h5>
 
-    <p>
-        <label for="id_categoria_nome">Categoria:</label>
-        <input
-            type="text"
-            class="form-control autocomplete"
-            id="id_categoria_nome"
-            data-url="{% url 'buscar_dados' 'home.Categoria' %}"
-            data-hidden="#id_categoria"
-            placeholder="Digite o nome da categoria..."
-            autocomplete="off"
-        >
-        <input type="hidden" id="id_categoria">
-    </p>
+<hr>
 
-    <p>
-        <label for="id_produto_nome">Produto:</label>
-        <input
-            type="text"
-            class="form-control autocomplete"
-            id="id_produto_nome"
-            data-url="{% url 'buscar_dados' 'home.Produto' %}"
-            data-hidden="#id_produto"
-            placeholder="Digite o nome do produto..."
-            autocomplete="off"
-        >
-        <input type="hidden" id="id_produto">
-    </p>
+<div class="mb-3">
 
-    <p>
-        <label for="id_cliente_nome">Cliente:</label>
-        <input
-            type="text"
-            class="form-control autocomplete"
-            id="id_cliente_nome"
-            data-url="{% url 'buscar_dados' 'home.Cliente' %}"
-            data-hidden="#id_cliente"
-            placeholder="Digite o nome do cliente..."
-            autocomplete="off"
-        >
-        <input type="hidden" id="id_cliente">
-    </p>
+    <label for="id_categoria_nome" class="form-label">
+        Categoria:
+    </label>
+
+    <input
+        type="text"
+        class="form-control autocomplete"
+        id="id_categoria_nome"
+        data-url="{% url 'buscar_dados' 'home.Categoria' %}"
+        data-hidden="#id_categoria"
+        placeholder="Digite o nome da categoria..."
+        autocomplete="off"
+    >
+
+    <input
+        type="hidden"
+        id="id_categoria"
+    >
+
 </div>
 
-<style>
-    .ui-autocomplete {
-        z-index: 9999 !important;
-        max-height: 220px;
-        overflow-y: auto;
-        overflow-x: hidden;
-        background-color: white;
-        border: 1px solid #ccc;
-    }
-</style>
+<div class="mb-3">
+
+    <label for="id_produto_nome" class="form-label">
+        Produto:
+    </label>
+
+    <input
+        type="text"
+        class="form-control autocomplete"
+        id="id_produto_nome"
+        data-url="{% url 'buscar_dados' 'home.Produto' %}"
+        data-hidden="#id_produto"
+        placeholder="Digite o nome do produto..."
+        autocomplete="off"
+    >
+
+    <input
+        type="hidden"
+        id="id_produto"
+    >
+
+</div>
+
+<div class="mb-3">
+
+    <label for="id_cliente_nome" class="form-label">
+        Cliente:
+    </label>
+
+    <input
+        type="text"
+        class="form-control autocomplete"
+        id="id_cliente_nome"
+        data-url="{% url 'buscar_dados' 'home.Cliente' %}"
+        data-hidden="#id_cliente"
+        placeholder="Digite o nome do cliente..."
+        autocomplete="off"
+    >
+
+    <input
+        type="hidden"
+        id="id_cliente"
+    >
+
+</div>
 
 {% endblock conteudo %}
-
-{% block javascript %}
-<script>
-$(document).ready(function() {
-
-    $('.autocomplete').each(function() {
-
-        var campo = $(this);
-        var url = campo.data('url');
-        var hidden = campo.data('hidden');
-
-        campo.autocomplete({
-            minLength: 1,
-            appendTo: 'body',
-
-            source: function(request, response) {
-
-                $.ajax({
-                    url: url,
-                    dataType: 'json',
-                    data: {
-                        q: request.term
-                    },
-
-                    success: function(dados) {
-
-                        response($.map(dados, function(item) {
-                            return {
-                                label: item.nome,
-                                value: item.nome,
-                                id: item.id
-                            };
-                        }));
-
-                    },
-
-                    error: function() {
-                        response([]);
-                    }
-                });
-
-            },
-
-            select: function(event, ui) {
-                $(hidden).val(ui.item.id);
-            }
-
-        });
-
-        campo.on('input', function() {
-            $(hidden).val('');
-        });
-
-    });
-
-});
-</script>
-{% endblock javascript %}

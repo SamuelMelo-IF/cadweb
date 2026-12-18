@@ -2,16 +2,47 @@
 function autoComplete(inputSelector) {
 
     var inputElement = $(inputSelector);
+
+    // Verifica se o campo existe.
+    if (!inputElement.length) {
+        return;
+    }
+
+    // Evita inicializar o mesmo campo mais de uma vez.
+    if (inputElement.data('ui-autocomplete')) {
+        return;
+    }
+
     var buscaUrl = inputElement.data('url');
     var hiddenSelector = inputElement.data('hidden');
 
+    // Verifica se os atributos necessários foram informados.
+    if (!buscaUrl || !hiddenSelector) {
+        console.error('Autocomplete: URL ou campo hidden não informado.');
+        return;
+    }
+
     inputElement.autocomplete({
+
+        minLength: 1,
+
+        appendTo: 'body',
+
+        position: {
+            my: 'left top',
+            at: 'left bottom',
+            collision: 'flip'
+        },
 
         source: function(request, response) {
 
             $.ajax({
+
                 url: buscaUrl,
-                dataType: "json",
+
+                type: 'GET',
+
+                dataType: 'json',
 
                 data: {
                     q: request.term
@@ -31,8 +62,12 @@ function autoComplete(inputSelector) {
 
                 },
 
-                error: function() {
+                error: function(xhr, status, error) {
+
+                    console.error('Erro ao buscar dados:', error);
+
                     response([]);
+
                 }
 
             });
@@ -41,15 +76,28 @@ function autoComplete(inputSelector) {
 
         select: function(event, ui) {
 
+            // Guarda o ID do registro selecionado.
             $(hiddenSelector).val(ui.item.id);
+
+        },
+
+        change: function(event, ui) {
+
+            // Se não houver uma opção válida selecionada,
+            // limpa o campo hidden.
+            if (!ui.item) {
+                $(hiddenSelector).val('');
+            }
 
         }
 
     });
 
-    // Limpa o ID se o usuário modificar o texto.
+    // Limpa o ID quando o usuário altera o texto digitado.
     inputElement.on('input', function() {
+
         $(hiddenSelector).val('');
+
     });
 
 }
