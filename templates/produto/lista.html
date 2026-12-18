@@ -17,6 +17,7 @@
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Imagem</th>
                 <th>Nome</th>
                 <th>Preço (R$)</th>
                 <th>Categoria</th>
@@ -28,6 +29,17 @@
             {% for item in lista %}
             <tr>
                 <td>{{ item.id }}</td>
+
+                <td class="text-center align-middle">
+                    {% if item.img_base64 %}
+                        <img src="{{ item.img_base64 }}"
+                             alt="Imagem de {{ item.nome }}"
+                             style="width: 60px; height: 60px; object-fit: contain;">
+                    {% else %}
+                        <span class="text-muted">Sem imagem</span>
+                    {% endif %}
+                </td>
+
                 <td>{{ item.nome }}</td>
                 <td>{{ item.preco }}</td>
                 <td>{{ item.categoria }}</td>
@@ -59,7 +71,7 @@
 
             {% empty %}
             <tr>
-                <td colspan="5" class="text-center">
+                <td colspan="6" class="text-center">
                     Nenhum produto cadastrado.
                 </td>
             </tr>
