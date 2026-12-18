@@ -32,8 +32,7 @@ def form_categoria(request):
     else:
         form = CategoriaForm()
 
-    contexto = {'form': form}
-    return render(request, 'categoria/formulario.html', contexto)
+    return render(request, 'categoria/formulario.html', {'form': form})
 
 
 def editar_categoria(request, id):
@@ -60,9 +59,7 @@ def remover_categoria(request, id):
 
 def detalhes_categoria(request, id):
     categoria = get_object_or_404(Categoria, pk=id)
-
-    contexto = {'categoria': categoria}
-    return render(request, 'categoria/detalhes.html', contexto)
+    return render(request, 'categoria/detalhes.html', {'categoria': categoria})
 
 
 ################################ CLIENTE ################################
@@ -84,8 +81,7 @@ def form_cliente(request):
     else:
         form = ClienteForm()
 
-    contexto = {'form': form}
-    return render(request, 'cliente/formulario.html', contexto)
+    return render(request, 'cliente/formulario.html', {'form': form})
 
 
 def editar_cliente(request, id):
@@ -115,18 +111,13 @@ def remover_cliente(request, id):
 def produto(request):
     lista = Produto.objects.all().order_by('-id')
 
-    # Garante que todos os produtos tenham um registro de estoque.
     for item in lista:
         Estoque.objects.get_or_create(
             produto=item,
             defaults={'qtde': 0}
         )
 
-    contexto = {
-        'lista': lista,
-    }
-
-    return render(request, 'produto/lista.html', contexto)
+    return render(request, 'produto/lista.html', {'lista': lista})
 
 
 def form_produto(request):
@@ -136,7 +127,6 @@ def form_produto(request):
         if form.is_valid():
             produto = form.save()
 
-            # Cria o estoque inicial do produto.
             Estoque.objects.get_or_create(
                 produto=produto,
                 defaults={'qtde': 0}
@@ -177,14 +167,12 @@ def remover_produto(request, id):
 def detalhes_produto(request, id):
     produto = get_object_or_404(Produto, pk=id)
 
-    # Garante que o produto tenha um registro de estoque.
     Estoque.objects.get_or_create(
         produto=produto,
         defaults={'qtde': 0}
     )
 
-    contexto = {'produto': produto}
-    return render(request, 'produto/detalhes.html', contexto)
+    return render(request, 'produto/detalhes.html', {'produto': produto})
 
 
 ################################ ESTOQUE ################################
@@ -216,24 +204,24 @@ def ajustar_estoque(request, id):
 
 def buscar_dados(request, modelo):
     """
-    View genérica para pesquisar registros de qualquer modelo
-    e retornar os resultados no formato JSON.
+    Pesquisa registros de um modelo e retorna os resultados em JSON
+    para utilização pelo jQuery UI Autocomplete.
     """
 
     termo = request.GET.get('q', '').strip()
 
-    # Identifica a aplicação e o modelo solicitados.
+    if not termo:
+        return JsonResponse([], safe=False)
+
     try:
         app_label, model_name = modelo.split('.')
         model = apps.get_model(app_label, model_name)
     except (ValueError, LookupError):
         return JsonResponse([], safe=False)
 
-    # Sem termo de pesquisa, retorna uma lista vazia.
-    if not termo:
+    if model is None or app_label != 'home':
         return JsonResponse([], safe=False)
 
-    # Identifica os campos de texto disponíveis no modelo.
     campos_texto = [
         campo.name
         for campo in model._meta.get_fields()
@@ -241,22 +229,32 @@ def buscar_dados(request, modelo):
         and campo.concrete
     ]
 
-    # Monta uma pesquisa que considera todos os campos de texto.
+    if not campos_texto:
+        return JsonResponse([], safe=False)
+
     consulta = Q()
 
     for campo in campos_texto:
         consulta |= Q(**{f'{campo}__icontains': termo})
 
-    # Realiza a consulta no banco de dados.
     registros = model.objects.filter(consulta).distinct()[:10]
 
-    # Organiza os resultados para o jQuery UI Autocomplete.
     resultados = [
         {
             'label': str(registro),
-            'value': registro.pk
+            'value': registro.pk,
         }
         for registro in registros
     ]
 
     return JsonResponse(resultados, safe=False)
+
+
+################################ TESTES ################################
+
+def teste1(request):
+    return render(request, 'testes/teste1.html')
+
+
+def teste2(request):
+    return render(request, 'testes/teste2.html')

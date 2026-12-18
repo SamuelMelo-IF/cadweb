@@ -28,6 +28,10 @@ urlpatterns = [
     # ESTOQUE
     path('produto/estoque/<int:id>/', views.ajustar_estoque, name='ajustar_estoque'),
 
-    # AUTOCOMPLETE
+    # BUSCA AJAX
     path('buscar_dados/<str:modelo>/', views.buscar_dados, name='buscar_dados'),
+
+    # TESTES DE AUTOCOMPLETE
+    path('teste1/', views.teste1, name='teste1'),
+    path('teste2/', views.teste2, name='teste2'),
 ]

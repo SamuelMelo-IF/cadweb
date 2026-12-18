@@ -1,0 +1,84 @@
+
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %}
+    Teste 1 - Autocomplete básico
+{% endblock %}
+
+{% block conteudo %}
+
+<h5>Autocomplete utilizando ID</h5>
+
+<p>Digite uma linguagem de programação:</p>
+
+<div class="mb-4">
+    <label for="linguagem_id" class="form-label">
+        Linguagem:
+    </label>
+
+    <input
+        type="text"
+        id="linguagem_id"
+        class="form-control"
+        placeholder="Digite para pesquisar..."
+        autocomplete="off"
+    >
+</div>
+
+<hr>
+
+<h5>Autocomplete utilizando classe</h5>
+
+<p>Digite uma linguagem de programação:</p>
+
+<div class="mb-3">
+    <label for="linguagem_classe" class="form-label">
+        Linguagem:
+    </label>
+
+    <input
+        type="text"
+        id="linguagem_classe"
+        class="campo-linguagem form-control"
+        placeholder="Digite para pesquisar..."
+        autocomplete="off"
+    >
+</div>
+
+{% endblock %}
+
+{% block javascript %}
+
+<script>
+$(document).ready(function() {
+
+    // Lista de opções para o primeiro campo.
+    var linguagens = [
+        "Python",
+        "Java",
+        "JavaScript",
+        "PHP",
+        "C",
+        "C++",
+        "C#",
+        "Ruby",
+        "Kotlin",
+        "Swift",
+        "Dart",
+        "Go"
+    ];
+
+    // Ativação do autocomplete pelo ID.
+    $('#linguagem_id').autocomplete({
+        source: linguagens
+    });
+
+    // Ativação do autocomplete pela classe.
+    $('.campo-linguagem').autocomplete({
+        source: linguagens
+    });
+
+});
+</script>
+
+{% endblock %}

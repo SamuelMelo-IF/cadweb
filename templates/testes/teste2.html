@@ -1,0 +1,85 @@
+
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %}
+    Teste 2 - Autocomplete com AJAX
+{% endblock %}
+
+{% block conteudo %}
+
+<h5>Pesquisa dinâmica no banco de dados</h5>
+
+<p>
+    Digite parte do nome para pesquisar os registros cadastrados.
+    As sugestões serão carregadas dinamicamente por meio de AJAX.
+</p>
+
+<hr>
+
+<div class="mb-4">
+
+    <label for="busca_categoria" class="form-label">
+        Pesquisar Categoria:
+    </label>
+
+    <input
+        type="text"
+        id="busca_categoria"
+        class="autocomplete form-control"
+        placeholder="Digite o nome da categoria..."
+        data-url="{% url 'buscar_dados' 'home.categoria' %}"
+        data-hidden="#id_categoria"
+        autocomplete="off"
+    >
+
+    <input type="hidden" id="id_categoria">
+
+</div>
+
+<div class="mb-4">
+
+    <label for="busca_produto" class="form-label">
+        Pesquisar Produto:
+    </label>
+
+    <input
+        type="text"
+        id="busca_produto"
+        class="autocomplete form-control"
+        placeholder="Digite o nome do produto..."
+        data-url="{% url 'buscar_dados' 'home.produto' %}"
+        data-hidden="#id_produto"
+        autocomplete="off"
+    >
+
+    <input type="hidden" id="id_produto">
+
+</div>
+
+<div class="mb-4">
+
+    <label for="busca_cliente" class="form-label">
+        Pesquisar Cliente:
+    </label>
+
+    <input
+        type="text"
+        id="busca_cliente"
+        class="autocomplete form-control"
+        placeholder="Digite o nome do cliente..."
+        data-url="{% url 'buscar_dados' 'home.cliente' %}"
+        data-hidden="#id_cliente"
+        autocomplete="off"
+    >
+
+    <input type="hidden" id="id_cliente">
+
+</div>
+
+<hr>
+
+<p class="text-muted">
+    Os campos ocultos armazenam o ID do registro selecionado.
+</p>
+
+{% endblock %}
