@@ -1,7 +1,7 @@
 
 from datetime import date
 from django import forms
-from .models import Categoria, Cliente, Produto
+from .models import Categoria, Cliente, Produto, Estoque
 
 
 class CategoriaForm(forms.ModelForm):
@@ -48,7 +48,6 @@ class ClienteForm(forms.ModelForm):
 
 
 class ProdutoForm(forms.ModelForm):
-
     class Meta:
         model = Produto
         fields = ['nome', 'preco', 'categoria', 'img_base64']
@@ -64,7 +63,10 @@ class ProdutoForm(forms.ModelForm):
             }),
 
             'img_base64': forms.HiddenInput(
-                attrs={'class': 'img_init', 'data-canvas': '#imageCanvas'}
+                attrs={
+                    'class': 'img_init',
+                    'data-canvas': '#imageCanvas'
+                }
             ),
 
             'preco': forms.TextInput(attrs={
@@ -78,3 +80,16 @@ class ProdutoForm(forms.ModelForm):
         super(ProdutoForm, self).__init__(*args, **kwargs)
         self.fields['preco'].localize = True
         self.fields['preco'].widget.is_localized = True
+
+
+class EstoqueForm(forms.ModelForm):
+    class Meta:
+        model = Estoque
+        fields = ['produto', 'qtde']
+
+        widgets = {
+            'produto': forms.HiddenInput(),
+            'qtde': forms.TextInput(attrs={
+                'class': 'inteiro form-control',
+            }),
+        }
