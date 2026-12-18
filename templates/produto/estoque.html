@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block titulo_conteudo %}
+    Ajuste de Estoque
+{% endblock titulo_conteudo %}
+
+{% block conteudo %}
+
+<h3>Ajuste de Estoque</h3>
+
+<p>
+    <strong>Produto:</strong>
+    {{ form.instance.produto.nome }}
+</p>
+
+<p>
+    <strong>Quantidade atual:</strong>
+    {{ form.instance.qtde }}
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.produto }}
+
+    <div class="mb-3">
+        <label for="{{ form.qtde.id_for_label }}" class="form-label">
+            Nova quantidade em estoque:
+        </label>
+
+        {{ form.qtde }}
+
+        {% for erro in form.qtde.errors %}
+            <div class="text-danger">{{ erro }}</div>
+        {% endfor %}
+    </div>
+
+    <button class="btn btn-primary btn-sm" type="submit">
+        Salvar
+    </button>
+
+    <a href="{% url 'produto' %}" class="btn btn-secondary btn-sm">
+        Cancelar
+    </a>
+</form>
+
+{% endblock conteudo %}
+
+{% block javascript %}
+{% endblock javascript %}

@@ -21,6 +21,7 @@
                 <th>Nome</th>
                 <th>Preço (R$)</th>
                 <th>Categoria</th>
+                <th>Estoque</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -44,6 +45,10 @@
                 <td>{{ item.preco }}</td>
                 <td>{{ item.categoria }}</td>
 
+                <td class="text-center">
+                    {{ item.estoque.qtde }}
+                </td>
+
                 <td>
                     <a href="{% url 'detalhes_produto' item.id %}"
                        class="btn btn-info btn-sm">
@@ -53,6 +58,11 @@
                     <a href="{% url 'editar_produto' item.id %}"
                        class="btn btn-warning btn-sm">
                         Editar
+                    </a>
+
+                    <a href="{% url 'ajustar_estoque' item.id %}"
+                       class="btn btn-success btn-sm">
+                        Ajustar estoque
                     </a>
 
                     <form method="post"
@@ -71,7 +81,7 @@
 
             {% empty %}
             <tr>
-                <td colspan="6" class="text-center">
+                <td colspan="7" class="text-center">
                     Nenhum produto cadastrado.
                 </td>
             </tr>

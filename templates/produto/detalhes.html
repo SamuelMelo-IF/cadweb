@@ -17,12 +17,14 @@
 
 <p><strong>Categoria:</strong> {{ produto.categoria }}</p>
 
+<p><strong>Quantidade em estoque:</strong> {{ produto.estoque.qtde }}</p>
+
 {% if produto.img_base64 %}
     <p><strong>Imagem:</strong></p>
 
     <img src="{{ produto.img_base64 }}"
          alt="{{ produto.nome }}"
-         style="max-width: 300px; max-height: 300px;">
+         style="max-width: 300px; max-height: 300px; object-fit: contain;">
 {% else %}
     <p>Este produto não possui imagem cadastrada.</p>
 {% endif %}
@@ -36,6 +38,11 @@
 <a href="{% url 'editar_produto' produto.id %}"
    class="btn btn-warning">
     Editar
+</a>
+
+<a href="{% url 'ajustar_estoque' produto.id %}"
+   class="btn btn-success">
+    Ajustar estoque
 </a>
 
 {% endblock %}

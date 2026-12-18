@@ -159,3 +159,25 @@ def detalhes_produto(request, id):
 
     contexto = {'produto': produto}
     return render(request, 'produto/detalhes.html', contexto)
+
+
+################################ ESTOQUE ################################
+
+def ajustar_estoque(request, id):
+    produto = get_object_or_404(Produto, pk=id)
+
+    estoque = produto.estoque
+
+    if request.method == 'POST':
+        form = EstoqueForm(request.POST, instance=estoque)
+
+        if form.is_valid():
+            form.save()
+            return redirect('produto')
+    else:
+        form = EstoqueForm(instance=estoque)
+
+    return render(request, 'produto/estoque.html', {
+        'form': form,
+        'produto': produto,
+    })
