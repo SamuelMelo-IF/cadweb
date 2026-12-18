@@ -3,156 +3,56 @@
 
 {% block titulo_conteudo %}
     Teste 2 - Autocomplete com AJAX
-{% endblock %}
+{% endblock titulo_conteudo %}
 
 {% block conteudo %}
 
-<h5>Autocomplete utilizando AJAX e banco de dados</h5>
+<p>
+    <label for="id_categoria_nome">Categoria:</label>
 
-<hr>
-
-<div class="mb-3">
-    <label for="id_categoria_nome" class="form-label">
-        Categoria:
-    </label>
-
+    <!-- autocomplete -->
     <input
         type="text"
+        class="form-control autocomplete"
         id="id_categoria_nome"
-        class="form-control"
-        placeholder="Digite o nome da categoria..."
-        autocomplete="off"
+        data-url="{% url 'buscar_dados' 'home.Categoria' %}"
+        data-hidden="#id_categoria"
     >
 
     <input type="hidden" id="id_categoria">
-</div>
+</p>
 
-<div class="mb-3">
-    <label for="id_produto_nome" class="form-label">
-        Produto:
-    </label>
+<p>
+    <label for="id_produto_nome">Produto:</label>
 
+    <!-- autocomplete -->
     <input
         type="text"
+        class="form-control autocomplete"
         id="id_produto_nome"
-        class="form-control"
-        placeholder="Digite o nome do produto..."
-        autocomplete="off"
+        data-url="{% url 'buscar_dados' 'home.Produto' %}"
+        data-hidden="#id_produto"
     >
 
     <input type="hidden" id="id_produto">
-</div>
+</p>
 
-<div class="mb-3">
-    <label for="id_cliente_nome" class="form-label">
-        Cliente:
-    </label>
+<p>
+    <label for="id_cliente_nome">Cliente:</label>
 
+    <!-- autocomplete -->
     <input
         type="text"
+        class="form-control autocomplete"
         id="id_cliente_nome"
-        class="form-control"
-        placeholder="Digite o nome do cliente..."
-        autocomplete="off"
+        data-url="{% url 'buscar_dados' 'home.Cliente' %}"
+        data-hidden="#id_cliente"
     >
 
     <input type="hidden" id="id_cliente">
-</div>
+</p>
 
-{% endblock %}
+{% endblock conteudo %}
 
 {% block javascript %}
-
-<script>
-$(document).ready(function() {
-
-    // Função para ativar o autocomplete utilizando AJAX.
-    function ativarAutocomplete(campo, url, campoHidden) {
-
-        $(campo).autocomplete({
-
-            minLength: 1,
-
-            source: function(request, response) {
-
-                $.ajax({
-
-                    url: url,
-
-                    dataType: "json",
-
-                    data: {
-                        q: request.term
-                    },
-
-                    success: function(dados) {
-
-                        response($.map(dados, function(item) {
-
-                            return {
-                                label: item.nome,
-                                value: item.nome,
-                                id: item.id
-                            };
-
-                        }));
-
-                    },
-
-                    error: function(xhr) {
-
-                        console.log("Erro na busca:", xhr.responseText);
-
-                        response([]);
-
-                    }
-
-                });
-
-            },
-
-            select: function(event, ui) {
-
-                $(campoHidden).val(ui.item.id);
-
-            }
-
-        });
-
-        // Limpa o ID quando o texto for alterado.
-        $(campo).on('input', function() {
-
-            $(campoHidden).val('');
-
-        });
-
-    }
-
-
-    // Autocomplete de categorias.
-    ativarAutocomplete(
-        '#id_categoria_nome',
-        "{% url 'buscar_dados' 'home.Categoria' %}",
-        '#id_categoria'
-    );
-
-
-    // Autocomplete de produtos.
-    ativarAutocomplete(
-        '#id_produto_nome',
-        "{% url 'buscar_dados' 'home.Produto' %}",
-        '#id_produto'
-    );
-
-
-    // Autocomplete de clientes.
-    ativarAutocomplete(
-        '#id_cliente_nome',
-        "{% url 'buscar_dados' 'home.Cliente' %}",
-        '#id_cliente'
-    );
-
-});
-</script>
-
-{% endblock %}
+{% endblock javascript %}
