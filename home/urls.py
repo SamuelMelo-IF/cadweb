@@ -27,4 +27,7 @@ urlpatterns = [
 
     # ESTOQUE
     path('produto/estoque/<int:id>/', views.ajustar_estoque, name='ajustar_estoque'),
+
+    # AUTOCOMPLETE
+    path('buscar_dados/<str:modelo>/', views.buscar_dados, name='buscar_dados'),
 ]

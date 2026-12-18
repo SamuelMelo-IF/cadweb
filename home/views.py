@@ -1,6 +1,9 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
+from django.http import JsonResponse
+from django.apps import apps
+from django.db.models import Q, CharField, TextField
 
 from .models import Categoria, Cliente, Produto, Estoque
 from .forms import CategoriaForm, ClienteForm, ProdutoForm, EstoqueForm
@@ -189,7 +192,6 @@ def detalhes_produto(request, id):
 def ajustar_estoque(request, id):
     produto = get_object_or_404(Produto, pk=id)
 
-    # Busca o estoque ou cria um registro com quantidade inicial zero.
     estoque, criado = Estoque.objects.get_or_create(
         produto=produto,
         defaults={'qtde': 0}
@@ -208,3 +210,53 @@ def ajustar_estoque(request, id):
         'form': form,
         'produto': produto,
     })
+
+
+################################ AUTOCOMPLETE ################################
+
+def buscar_dados(request, modelo):
+    """
+    View genérica para pesquisar registros de qualquer modelo
+    e retornar os resultados no formato JSON.
+    """
+
+    termo = request.GET.get('q', '').strip()
+
+    # Identifica a aplicação e o modelo solicitados.
+    try:
+        app_label, model_name = modelo.split('.')
+        model = apps.get_model(app_label, model_name)
+    except (ValueError, LookupError):
+        return JsonResponse([], safe=False)
+
+    # Sem termo de pesquisa, retorna uma lista vazia.
+    if not termo:
+        return JsonResponse([], safe=False)
+
+    # Identifica os campos de texto disponíveis no modelo.
+    campos_texto = [
+        campo.name
+        for campo in model._meta.get_fields()
+        if isinstance(campo, (CharField, TextField))
+        and campo.concrete
+    ]
+
+    # Monta uma pesquisa que considera todos os campos de texto.
+    consulta = Q()
+
+    for campo in campos_texto:
+        consulta |= Q(**{f'{campo}__icontains': termo})
+
+    # Realiza a consulta no banco de dados.
+    registros = model.objects.filter(consulta).distinct()[:10]
+
+    # Organiza os resultados para o jQuery UI Autocomplete.
+    resultados = [
+        {
+            'label': str(registro),
+            'value': registro.pk
+        }
+        for registro in registros
+    ]
+
+    return JsonResponse(resultados, safe=False)

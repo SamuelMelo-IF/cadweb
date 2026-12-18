@@ -53,9 +53,7 @@ class ProdutoForm(forms.ModelForm):
         fields = ['nome', 'preco', 'categoria', 'img_base64']
 
         widgets = {
-            'categoria': forms.Select(attrs={
-                'class': 'form-control'
-            }),
+            'categoria': forms.HiddenInput(),
 
             'nome': forms.TextInput(attrs={
                 'class': 'form-control',

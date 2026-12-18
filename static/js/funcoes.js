@@ -1,68 +1,111 @@
+
 function autoComplete(inputSelector) {
-    // Obtemos a URL e o seletor do campo hidden dos atributos data-url e data-hidden do input
+
     var inputElement = $(inputSelector);
     var buscaUrl = inputElement.data('url');
     var hiddenSelector = inputElement.data('hidden');
 
-    $(inputSelector).autocomplete({
+    inputElement.autocomplete({
+
         source: function(request, response) {
+
             $.ajax({
-                url: buscaUrl,  // URL obtida do atributo data-url
+                url: buscaUrl,
                 dataType: "json",
+
                 data: {
-                    q: request.term  // O termo digitado no campo de entrada
+                    q: request.term
                 },
+
                 success: function(data) {
+
                     response($.map(data, function(item) {
+
                         return {
-                            label: item.nome,  // O que será exibido na lista
-                            value: item.nome,  // O valor que será preenchido no campo de entrada
-                            id: item.id        // O ID que será preenchido no campo hidden
+                            label: item.label,
+                            value: item.label,
+                            id: item.value
                         };
+
                     }));
+
+                },
+
+                error: function() {
+                    response([]);
                 }
+
             });
+
         },
+
         select: function(event, ui) {
-            $(hiddenSelector).val(ui.item.id);  // Atualiza o campo hidden com o ID selecionado
+
+            $(hiddenSelector).val(ui.item.id);
+
         }
+
     });
+
+    // Limpa o ID quando o texto da categoria é alterado.
+    inputElement.on('input', function() {
+
+        $(hiddenSelector).val('');
+
+    });
+
 }
 
 
-        // Função para carregar a imagem no canvas
-        function loadImage(base64Image,target_canvas) {
+// Função para carregar a imagem no canvas.
+function loadImage(base64Image, targetCanvas) {
 
-            var img = new Image();
-            img.src = base64Image;
-           
+    var img = new Image();
 
-            img.onload = function() {
-                const canvas = document.getElementById(target_canvas);
-                const ctx = canvas.getContext('2d');
-                var canvasWidth = canvas.width;
-                var canvasHeight = canvas.height;
-    
-                // Dimensões da imagem original
-                var imgWidth = img.width;
-                var imgHeight = img.height;
+    img.onload = function() {
 
-                // Calcula a proporção para redimensionamento
-                var scaleWidth = canvasWidth / imgWidth;
-                var scaleHeight = canvasHeight / imgHeight;
-                var scale = Math.min(scaleWidth, scaleHeight); // Mantém a proporção
+        // Aceita tanto o elemento canvas quanto seu ID.
+        var canvas = typeof targetCanvas === 'string'
+            ? document.getElementById(targetCanvas)
+            : targetCanvas;
 
-                // Novas dimensões da imagem
-                var newWidth = imgWidth * scale;
-                var newHeight = imgHeight * scale;
-
-                // Calcula a posição para centralizar a imagem no canvas
-                var offsetX = (canvasWidth - newWidth) / 2;
-                var offsetY = (canvasHeight - newHeight) / 2; 
-
-                // Limpa o canvas e desenha a imagem redimensionada
-                ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-                ctx.drawImage(img, offsetX, offsetY, newWidth, newHeight);
-            };
-
+        if (!canvas) {
+            return;
         }
+
+        const ctx = canvas.getContext('2d');
+
+        var canvasWidth = canvas.width;
+        var canvasHeight = canvas.height;
+
+        var imgWidth = img.width;
+        var imgHeight = img.height;
+
+        // Mantém a proporção original da imagem.
+        var scaleWidth = canvasWidth / imgWidth;
+        var scaleHeight = canvasHeight / imgHeight;
+
+        var scale = Math.min(scaleWidth, scaleHeight);
+
+        var newWidth = imgWidth * scale;
+        var newHeight = imgHeight * scale;
+
+        // Centraliza a imagem no canvas.
+        var offsetX = (canvasWidth - newWidth) / 2;
+        var offsetY = (canvasHeight - newHeight) / 2;
+
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        ctx.drawImage(
+            img,
+            offsetX,
+            offsetY,
+            newWidth,
+            newHeight
+        );
+
+    };
+
+    img.src = base64Image;
+
+}

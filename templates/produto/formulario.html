@@ -10,23 +10,59 @@
 <form method="post">
     {% csrf_token %}
 
-    {{ form.as_p }}
+    <div class="mb-3">
+        <label for="{{ form.nome.id_for_label }}" class="form-label">
+            Nome:
+        </label>
+        {{ form.nome }}
+    </div>
+
+    <div class="mb-3">
+        <label for="{{ form.preco.id_for_label }}" class="form-label">
+            Preço:
+        </label>
+        {{ form.preco }}
+    </div>
+
+    <div class="mb-3">
+        <label for="categoria_busca" class="form-label">
+            Categoria:
+        </label>
+
+        <input
+            type="text"
+            id="categoria_busca"
+            class="form-control"
+            placeholder="Digite para pesquisar a categoria..."
+            data-url="{% url 'buscar_dados' 'home.categoria' %}"
+            data-hidden="#id_categoria"
+            value="{{ produto.categoria.nome|default:'' }}"
+            autocomplete="off"
+        >
+
+        {{ form.categoria }}
+    </div>
 
     <fieldset>
         <div class="mb-3">
             <label for="imagem" class="form-label">Imagem:</label>
 
-            <input type="file"
-                   id="imagem"
-                   class="img_upload form-control"
-                   data-hidden="#id_img_base64"
-                   accept="image/*">
+            <input
+                type="file"
+                id="imagem"
+                class="img_upload form-control"
+                data-hidden="#id_img_base64"
+                accept="image/*"
+            >
         </div>
 
-        <canvas id="imageCanvas"
-                width="200"
-                height="200"
-                style="border: 1px solid #ccc; max-width: 100%;">
+        {{ form.img_base64 }}
+
+        <canvas
+            id="imageCanvas"
+            width="200"
+            height="200"
+            style="border: 1px solid #ccc; max-width: 100%;">
         </canvas>
     </fieldset>
 
@@ -48,76 +84,56 @@
 <script>
 $(document).ready(function() {
 
-    // Inicializa a imagem já cadastrada
-    $('.img_init').each(function() {
-        const initialImageBase64 = $(this).val();
-        const target_canvas = $($(this).data('canvas'))[0];
+    // Inicializa o autocomplete de categoria.
+    autoComplete('#categoria_busca');
 
-        if (initialImageBase64) {
-            loadImage(initialImageBase64, target_canvas);
+    // Inicializa a imagem já cadastrada.
+    $('.img_init').each(function() {
+
+        const initialImageBase64 = $(this).val();
+        const targetCanvas = $($(this).data('canvas'))[0];
+
+        if (initialImageBase64 && targetCanvas) {
+            loadImage(initialImageBase64, targetCanvas);
         }
+
     });
 
-    // Evento acionado quando uma nova imagem é selecionada
-    $('.img_upload').on('change', function(event) {
+    // Carrega uma nova imagem selecionada.
+    $('.img_upload').on('change', function() {
 
         const imagemInput = this.files[0];
         const hidden = $($(this).data('hidden'));
 
-        if (imagemInput) {
-
-            if (!imagemInput.type.startsWith('image/')) {
-                alert('Selecione um arquivo de imagem.');
-                this.value = '';
-                return;
-            }
-
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-
-                const imageBase64 = e.target.result;
-
-                hidden.val(imageBase64);
-
-                const canvas = document.getElementById('imageCanvas');
-
-                loadImage(imageBase64, canvas);
-            };
-
-            reader.readAsDataURL(imagemInput);
+        if (!imagemInput) {
+            return;
         }
+
+        if (!imagemInput.type.startsWith('image/')) {
+            alert('Selecione um arquivo de imagem.');
+            this.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            const imageBase64 = e.target.result;
+
+            hidden.val(imageBase64);
+
+            const canvas = document.getElementById('imageCanvas');
+
+            loadImage(imageBase64, canvas);
+
+        };
+
+        reader.readAsDataURL(imagemInput);
+
     });
 
 });
-
-// Carrega a imagem no canvas
-function loadImage(imageBase64, canvas) {
-
-    const img = new Image();
-
-    img.onload = function() {
-
-        const ctx = canvas.getContext('2d');
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        const scale = Math.min(
-            canvas.width / img.width,
-            canvas.height / img.height
-        );
-
-        const width = img.width * scale;
-        const height = img.height * scale;
-
-        const x = (canvas.width - width) / 2;
-        const y = (canvas.height - height) / 2;
-
-        ctx.drawImage(img, x, y, width, height);
-    };
-
-    img.src = imageBase64;
-}
 </script>
 
 {% endblock %}
