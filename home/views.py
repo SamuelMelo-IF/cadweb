@@ -203,11 +203,6 @@ def ajustar_estoque(request, id):
 ################################ AUTOCOMPLETE ################################
 
 def buscar_dados(request, modelo):
-    """
-    Pesquisa registros de um modelo e retorna os resultados em JSON
-    para utilização pelo jQuery UI Autocomplete.
-    """
-
     termo = request.GET.get('q', '').strip()
 
     if not termo:
@@ -222,27 +217,15 @@ def buscar_dados(request, modelo):
     if model is None or app_label != 'home':
         return JsonResponse([], safe=False)
 
-    campos_texto = [
-        campo.name
-        for campo in model._meta.get_fields()
-        if isinstance(campo, (CharField, TextField))
-        and campo.concrete
-    ]
-
-    if not campos_texto:
-        return JsonResponse([], safe=False)
-
-    consulta = Q()
-
-    for campo in campos_texto:
-        consulta |= Q(**{f'{campo}__icontains': termo})
-
-    registros = model.objects.filter(consulta).distinct()[:10]
+    # Pesquisa pelo campo nome.
+    registros = model.objects.filter(
+        nome__icontains=termo
+    )[:10]
 
     resultados = [
         {
-            'label': str(registro),
-            'value': registro.pk,
+            'nome': registro.nome,
+            'id': registro.pk
         }
         for registro in registros
     ]

@@ -22,9 +22,9 @@ function autoComplete(inputSelector) {
                     response($.map(data, function(item) {
 
                         return {
-                            label: item.label,
-                            value: item.label,
-                            id: item.value
+                            label: item.nome,
+                            value: item.nome,
+                            id: item.id
                         };
 
                     }));
@@ -47,11 +47,9 @@ function autoComplete(inputSelector) {
 
     });
 
-    // Limpa o ID quando o texto da categoria é alterado.
+    // Limpa o ID se o usuário modificar o texto.
     inputElement.on('input', function() {
-
         $(hiddenSelector).val('');
-
     });
 
 }
@@ -64,7 +62,6 @@ function loadImage(base64Image, targetCanvas) {
 
     img.onload = function() {
 
-        // Aceita tanto o elemento canvas quanto seu ID.
         var canvas = typeof targetCanvas === 'string'
             ? document.getElementById(targetCanvas)
             : targetCanvas;
@@ -81,7 +78,6 @@ function loadImage(base64Image, targetCanvas) {
         var imgWidth = img.width;
         var imgHeight = img.height;
 
-        // Mantém a proporção original da imagem.
         var scaleWidth = canvasWidth / imgWidth;
         var scaleHeight = canvasHeight / imgHeight;
 
@@ -90,7 +86,6 @@ function loadImage(base64Image, targetCanvas) {
         var newWidth = imgWidth * scale;
         var newHeight = imgHeight * scale;
 
-        // Centraliza a imagem no canvas.
         var offsetX = (canvasWidth - newWidth) / 2;
         var offsetY = (canvasHeight - newHeight) / 2;
 
