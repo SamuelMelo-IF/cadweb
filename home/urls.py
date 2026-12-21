@@ -1,3 +1,4 @@
+
 from django.urls import path
 from . import views, pedido_views
 
@@ -29,7 +30,12 @@ urlpatterns = [
 
     # PEDIDO
     path('pedido/', pedido_views.pedido, name='pedido'),
+    path('pedido/form/<int:id>/', pedido_views.novo_pedido, name='novo_pedido'),
     path('pedido/detalhes/<int:id>/', pedido_views.detalhes_pedido, name='detalhes_pedido'),
+
+    # ITENS DO PEDIDO
+    path('pedido/item/editar/<int:id>/', pedido_views.editar_item_pedido, name='editar_item_pedido'),
+    path('pedido/item/remover/<int:id>/', pedido_views.remover_item_pedido, name='remover_item_pedido'),
 
     # BUSCA AJAX
     path('buscar_dados/<str:modelo>/', views.buscar_dados, name='buscar_dados'),

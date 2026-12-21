@@ -1,3 +1,4 @@
+
 from datetime import date
 from django import forms
 from .models import Categoria, Cliente, Produto, Estoque, Pedido, ItemPedido
@@ -14,10 +15,19 @@ class ClienteForm(forms.ModelForm):
         model = Cliente
         fields = ['nome', 'cpf', 'datanasc']
         widgets = {
-            'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome'}),
-            'cpf': forms.TextInput(attrs={'class': 'cpf form-control', 'placeholder': 'C.P.F'}),
+            'nome': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nome'
+            }),
+            'cpf': forms.TextInput(attrs={
+                'class': 'cpf form-control',
+                'placeholder': 'C.P.F'
+            }),
             'datanasc': forms.DateInput(
-                attrs={'class': 'data form-control', 'placeholder': 'Data de Nascimento'},
+                attrs={
+                    'class': 'data form-control',
+                    'placeholder': 'Data de Nascimento'
+                },
                 format='%d/%m/%Y',
             ),
         }
@@ -41,9 +51,15 @@ class ProdutoForm(forms.ModelForm):
         fields = ['nome', 'preco', 'categoria', 'img_base64']
         widgets = {
             'categoria': forms.HiddenInput(),
-            'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome'}),
+            'nome': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nome'
+            }),
             'img_base64': forms.HiddenInput(
-                attrs={'class': 'img_init', 'data-canvas': '#imageCanvas'}
+                attrs={
+                    'class': 'img_init',
+                    'data-canvas': '#imageCanvas'
+                }
             ),
             'preco': forms.TextInput(attrs={
                 'class': 'money form-control',
@@ -64,7 +80,9 @@ class EstoqueForm(forms.ModelForm):
         fields = ['produto', 'qtde']
         widgets = {
             'produto': forms.HiddenInput(),
-            'qtde': forms.TextInput(attrs={'class': 'inteiro form-control'}),
+            'qtde': forms.TextInput(
+                attrs={'class': 'inteiro form-control'}
+            ),
         }
 
 
@@ -73,7 +91,7 @@ class PedidoForm(forms.ModelForm):
         model = Pedido
         fields = ['cliente']
         widgets = {
-            'cliente': forms.Select(attrs={'class': 'form-select'}),
+            'cliente': forms.HiddenInput(),
         }
 
 
@@ -84,5 +102,7 @@ class ItemPedidoForm(forms.ModelForm):
         widgets = {
             'pedido': forms.HiddenInput(),
             'produto': forms.HiddenInput(),
-            'qtde': forms.TextInput(attrs={'class': 'inteiro form-control'}),
+            'qtde': forms.TextInput(
+                attrs={'class': 'inteiro form-control'}
+            ),
         }

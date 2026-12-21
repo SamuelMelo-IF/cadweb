@@ -1,3 +1,4 @@
+
 from django.db import models
 from django.utils import timezone
 
@@ -44,28 +45,51 @@ class Estoque(models.Model):
 
 
 class Pedido(models.Model):
+
+    NOVO = 1
+    EM_ANDAMENTO = 2
+    CONCLUIDO = 3
+    CANCELADO = 4
+
     STATUS_CHOICES = [
-        (1, 'Novo'),
-        (2, 'Em andamento'),
-        (3, 'Concluído'),
-        (4, 'Cancelado'),
+        (NOVO, 'Novo'),
+        (EM_ANDAMENTO, 'Em Andamento'),
+        (CONCLUIDO, 'Concluído'),
+        (CANCELADO, 'Cancelado'),
     ]
 
     cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
+    produtos = models.ManyToManyField(Produto, through='ItemPedido')
     data_pedido = models.DateTimeField(auto_now_add=True)
-    status = models.IntegerField(choices=STATUS_CHOICES, default=1)
+    status = models.IntegerField(
+        choices=STATUS_CHOICES,
+        default=NOVO
+    )
 
     def __str__(self):
-        return f'Pedido #{self.pk} - {self.cliente.nome}'
+        return (
+            f"Pedido {self.id} - Cliente: {self.cliente.nome} "
+            f"- Status: {self.get_status_display()}"
+        )
 
     @property
     def data_pedidof(self):
-        data = self.data_pedido
-        if not data:
-            return None
-        if timezone.is_aware(data):
-            data = timezone.localtime(data)
-        return data.strftime('%d/%m/%Y %H:%M')
+        if self.data_pedido:
+            data = self.data_pedido
+
+            if timezone.is_aware(data):
+                data = timezone.localtime(data)
+
+            return data.strftime('%d/%m/%Y %H:%M')
+
+        return None
+
+    @property
+    def total(self):
+        return sum(
+            (item.total for item in self.itempedido_set.all()),
+            start=0
+        )
 
 
 class ItemPedido(models.Model):
@@ -76,3 +100,7 @@ class ItemPedido(models.Model):
 
     def __str__(self):
         return f'{self.produto.nome} ({self.qtde})'
+
+    @property
+    def total(self):
+        return self.qtde * self.preco

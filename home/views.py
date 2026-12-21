@@ -4,9 +4,17 @@ from django.views.decorators.http import require_POST
 from django.http import JsonResponse
 from django.apps import apps
 from django.db.models import Q, CharField, TextField
+from django.contrib import messages
 
-from .models import Categoria, Cliente, Produto, Estoque
-from .forms import CategoriaForm, ClienteForm, ProdutoForm, EstoqueForm
+from .models import Categoria, Cliente, Produto, Estoque, Pedido, ItemPedido
+from .forms import (
+    CategoriaForm,
+    ClienteForm,
+    ProdutoForm,
+    EstoqueForm,
+    PedidoForm,
+    ItemPedidoForm
+)
 
 
 def index(request):
@@ -200,6 +208,51 @@ def ajustar_estoque(request, id):
     })
 
 
+################################ PEDIDO ################################
+
+def pedido(request):
+    lista = Pedido.objects.all().order_by('-id')
+
+    return render(request, 'pedido/lista.html', {
+        'lista': lista
+    })
+
+
+def novo_pedido(request, id):
+    cliente = get_object_or_404(Cliente, pk=id)
+
+    pedido = Pedido(cliente=cliente)
+
+    if request.method == 'POST':
+        form = PedidoForm(request.POST, instance=pedido)
+
+        if form.is_valid():
+            form.save()
+            return redirect('pedido')
+    else:
+        form = PedidoForm(instance=pedido)
+
+    return render(request, 'pedido/form.html', {
+        'form': form,
+        'cliente': cliente,
+    })
+
+
+def detalhes_pedido(request, id):
+    pedido = get_object_or_404(Pedido, pk=id)
+
+    form = ItemPedidoForm(initial={
+        'pedido': pedido,
+    })
+
+    contexto = {
+        'pedido': pedido,
+        'form': form,
+    }
+
+    return render(request, 'pedido/detalhes.html', contexto)
+
+
 ################################ AUTOCOMPLETE ################################
 
 def buscar_dados(request, modelo):
@@ -217,7 +270,6 @@ def buscar_dados(request, modelo):
     if model is None or app_label != 'home':
         return JsonResponse([], safe=False)
 
-    # Pesquisa pelo campo nome.
     registros = model.objects.filter(
         nome__icontains=termo
     )[:10]

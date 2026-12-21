@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %}
+    Novo Pedido
+{% endblock titulo_conteudo %}
+
+{% block conteudo %}
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        Formulário de Pedido
+    </div>
+
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <p>
+                <label>Cliente:</label>
+                <span class="form-control">
+                    {{ form.instance.cliente.nome }}
+                </span>
+            </p>
+
+            <p>
+                <label>Data:</label>
+                <span class="form-control">
+                    {{ form.instance.data_pedidof }}
+                </span>
+            </p>
+
+            <p>
+                <label>Status:</label>
+                <span class="form-control">
+                    {{ form.instance.get_status_display }}
+                </span>
+            </p>
+
+            {{ form.as_p }}
+
+            <button class="btn btn-primary btn-sm" type="submit">
+                Salvar
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock conteudo %}
