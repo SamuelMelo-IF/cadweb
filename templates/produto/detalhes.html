@@ -1,13 +1,20 @@
-
 {% extends 'base.html' %}
 
-{% block titulo_conteudo %}
-    Detalhes do Produto
-{% endblock %}
+{% block titulo_conteudo %}Detalhes do Produto{% endblock titulo_conteudo %}
+
+{% block acoes_cabecalho %}
+<a href="{% url 'editar_produto' produto.id %}" class="btn btn-warning btn-sm">
+    Editar
+</a>
+<a href="{% url 'ajustar_estoque' produto.id %}" class="btn btn-success btn-sm">
+    Estoque
+</a>
+<a href="{% url 'produto' %}" class="btn btn-light btn-sm">
+    Voltar
+</a>
+{% endblock acoes_cabecalho %}
 
 {% block conteudo %}
-
-<h3>Detalhes do Produto</h3>
 
 <p><strong>ID:</strong> {{ produto.id }}</p>
 
@@ -28,21 +35,5 @@
 {% else %}
     <p>Este produto não possui imagem cadastrada.</p>
 {% endif %}
-
-<br><br>
-
-<a href="{% url 'produto' %}" class="btn btn-primary">
-    Voltar
-</a>
-
-<a href="{% url 'editar_produto' produto.id %}"
-   class="btn btn-warning">
-    Editar
-</a>
-
-<a href="{% url 'ajustar_estoque' produto.id %}"
-   class="btn btn-success">
-    Estoque
-</a>
 
 {% endblock %}
