@@ -89,9 +89,14 @@ class EstoqueForm(forms.ModelForm):
 class PedidoForm(forms.ModelForm):
     class Meta:
         model = Pedido
-        fields = ['cliente']
+        fields = ['cliente', 'status']
         widgets = {
-            'cliente': forms.HiddenInput(),
+            'cliente': forms.Select(attrs={
+                'class': 'form-select'
+            }),
+            'status': forms.Select(attrs={
+                'class': 'form-select'
+            }),
         }
 
 
