@@ -1,4 +1,6 @@
 
+from decimal import Decimal
+
 from django.db import models
 from django.utils import timezone
 
@@ -45,7 +47,6 @@ class Estoque(models.Model):
 
 
 class Pedido(models.Model):
-
     NOVO = 1
     EM_ANDAMENTO = 2
     CONCLUIDO = 3
@@ -88,8 +89,12 @@ class Pedido(models.Model):
     def total(self):
         return sum(
             (item.total for item in self.itempedido_set.all()),
-            start=0
+            Decimal('0.00')
         )
+
+    @property
+    def qtdeItens(self):
+        return self.itempedido_set.count()
 
 
 class ItemPedido(models.Model):

@@ -30,10 +30,15 @@
         {% for pedidos in lista %}
         <tr>
             <td>{{ pedidos.id }}</td>
+
             <td>{{ pedidos.cliente.nome }}</td>
+
             <td>{{ pedidos.data_pedidof }}</td>
+
             <td>{{ pedidos.get_status_display }}</td>
-            <td>{{ pedidos.itempedido_set.count }}</td>
+
+            <td>{{ pedidos.qtdeItens }}</td>
+
             <td>{{ pedidos.total|floatformat:2 }}</td>
 
             <td>
@@ -47,11 +52,13 @@
                     method="POST"
                     action="{% url 'remover_pedido' pedidos.id %}"
                     style="display: inline;"
-                    onsubmit="return confirm('Tem certeza que deseja remover este pedido e todos os seus itens?');">
+                    onsubmit="return confirm('Tem certeza que deseja remover este pedido e devolver os produtos ao estoque?');">
 
                     {% csrf_token %}
 
-                    <button type="submit" class="btn btn-danger btn-sm">
+                    <button
+                        type="submit"
+                        class="btn btn-danger btn-sm">
                         Remover
                     </button>
                 </form>

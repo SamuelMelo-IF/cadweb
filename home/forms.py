@@ -38,10 +38,12 @@ class ClienteForm(forms.ModelForm):
 
     def clean_datanasc(self):
         datanasc = self.cleaned_data['datanasc']
+
         if datanasc > date.today():
             raise forms.ValidationError(
                 "A data de nascimento não pode ser maior que a data atual."
             )
+
         return datanasc
 
 
@@ -86,7 +88,6 @@ class EstoqueForm(forms.ModelForm):
         }
 
 
-
 class PedidoForm(forms.ModelForm):
     class Meta:
         model = Pedido
@@ -122,6 +123,19 @@ class ItemPedidoForm(forms.ModelForm):
             'pedido': forms.HiddenInput(),
             'produto': forms.HiddenInput(),
             'qtde': forms.TextInput(
-                attrs={'class': 'inteiro form-control'}
+                attrs={
+                    'class': 'inteiro form-control',
+                    'min': '1'
+                }
             ),
         }
+
+    def clean_qtde(self):
+        qtde = self.cleaned_data['qtde']
+
+        if qtde <= 0:
+            raise forms.ValidationError(
+                'A quantidade deve ser maior que zero.'
+            )
+
+        return qtde
