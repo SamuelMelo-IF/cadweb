@@ -1,4 +1,3 @@
-
 {% load static %}
 
 <!DOCTYPE html>
@@ -105,8 +104,9 @@
                     <div class="card card-custom">
 
                         {% block cabecalho_conteudo %}
-                        <div class="card-header card-header-custom">
-                            <h5>{% block titulo_conteudo %}{% endblock titulo_conteudo %}</h5>
+                        <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">{% block titulo_conteudo %}{% endblock titulo_conteudo %}</h5>
+                            {% block acoes_cabecalho %}{% endblock acoes_cabecalho %}
                         </div>
                         {% endblock cabecalho_conteudo %}
 

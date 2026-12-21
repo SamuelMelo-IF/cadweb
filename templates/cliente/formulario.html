@@ -1,38 +1,31 @@
-
 {% extends 'base.html' %}
+
+{% block titulo_conteudo %}Formulário de Clientes{% endblock titulo_conteudo %}
 
 {% block conteudo %}
 
-<div class="card">
-  <div class="card-header card-header-custom">
-    Formulário de Clientes
+<form method="post">
+  {% csrf_token %}
+
+  <label>{{ form.nome.label }}:</label>
+  {{ form.nome }}
+
+  <label class="mt-3">{{ form.cpf.label }}:</label>
+  {{ form.cpf }}
+
+  {% for erro in form.datanasc.errors %}
+  <div class="alert alert-danger alert-dismissible mt-3" role="alert">
+    {{ erro }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
   </div>
+  {% endfor %}
 
-  <div class="card-body">
-    <form method="post">
-      {% csrf_token %}
+  <label class="mt-3">{{ form.datanasc.label }}:</label>
+  {{ form.datanasc }}
 
-      <label>{{ form.nome.label }}:</label>
-      {{ form.nome }}
-
-      <label class="mt-3">{{ form.cpf.label }}:</label>
-      {{ form.cpf }}
-
-      {% for erro in form.datanasc.errors %}
-      <div class="alert alert-danger alert-dismissible mt-3" role="alert">
-        {{ erro }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-      {% endfor %}
-
-      <label class="mt-3">{{ form.datanasc.label }}:</label>
-      {{ form.datanasc }}
-
-      <button type="submit" class="btn btn-primary btn-sm mt-3">
-        Salvar
-      </button>
-    </form>
-  </div>
-</div>
+  <button type="submit" class="btn btn-primary btn-sm mt-3">
+    Salvar
+  </button>
+</form>
 
 {% endblock %}
