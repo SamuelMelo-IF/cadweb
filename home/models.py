@@ -37,6 +37,39 @@ class Produto(models.Model):
     def __str__(self):
         return self.nome
 
+    @property
+    def imagem_url(self):
+        if not self.img_base64:
+            return ''
+
+        imagem = self.img_base64.strip()
+
+        # Se já possui o prefixo, utiliza diretamente.
+        if imagem.startswith('data:image/'):
+            return imagem
+
+        # Identifica o formato pelo conteúdo Base64.
+        import base64
+
+        try:
+            dados = base64.b64decode(imagem)
+
+            if dados.startswith(b'\xff\xd8\xff'):
+                formato = 'jpeg'
+            elif dados.startswith(b'\x89PNG\r\n\x1a\n'):
+                formato = 'png'
+            elif dados.startswith((b'GIF87a', b'GIF89a')):
+                formato = 'gif'
+            elif dados.startswith(b'RIFF') and dados[8:12] == b'WEBP':
+                formato = 'webp'
+            else:
+                formato = 'jpeg'
+
+            return f'data:image/{formato};base64,{imagem}'
+
+        except Exception:
+            return ''
+
 
 class Estoque(models.Model):
     produto = models.OneToOneField(Produto, on_delete=models.CASCADE)
