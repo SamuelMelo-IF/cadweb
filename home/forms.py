@@ -86,18 +86,32 @@ class EstoqueForm(forms.ModelForm):
         }
 
 
+
 class PedidoForm(forms.ModelForm):
     class Meta:
         model = Pedido
-        fields = ['cliente', 'status']
+        fields = ['cliente', 'data_pedido', 'status']
         widgets = {
             'cliente': forms.Select(attrs={
                 'class': 'form-select'
             }),
+            'data_pedido': forms.DateTimeInput(
+                format='%Y-%m-%dT%H:%M',
+                attrs={
+                    'class': 'form-control',
+                    'type': 'datetime-local'
+                }
+            ),
             'status': forms.Select(attrs={
                 'class': 'form-select'
             }),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['data_pedido'].input_formats = [
+            '%Y-%m-%dT%H:%M'
+        ]
 
 
 class ItemPedidoForm(forms.ModelForm):

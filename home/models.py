@@ -60,7 +60,7 @@ class Pedido(models.Model):
 
     cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
     produtos = models.ManyToManyField(Produto, through='ItemPedido')
-    data_pedido = models.DateTimeField(auto_now_add=True)
+    data_pedido = models.DateTimeField(default=timezone.now)
     status = models.IntegerField(
         choices=STATUS_CHOICES,
         default=NOVO
