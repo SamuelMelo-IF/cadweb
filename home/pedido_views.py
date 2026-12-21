@@ -48,10 +48,8 @@ def detalhes_pedido(request, id):
 
         if form.is_valid():
             item = form.save(commit=False)
-
             item.pedido = pedido
             item.preco = item.produto.preco
-
             item.save()
 
             messages.success(request, 'Produto adicionado ao pedido!')
@@ -109,3 +107,15 @@ def remover_item_pedido(request, id):
         messages.error(request, 'Operação inválida.')
 
     return redirect('detalhes_pedido', id=pedido_id)
+
+
+def remover_pedido(request, id):
+    pedido = get_object_or_404(Pedido, pk=id)
+
+    if request.method == 'POST':
+        pedido.delete()
+        messages.success(request, 'Pedido removido com sucesso!')
+    else:
+        messages.error(request, 'Operação inválida.')
+
+    return redirect('pedido')

@@ -32,6 +32,7 @@ urlpatterns = [
     path('pedido/', pedido_views.pedido, name='pedido'),
     path('pedido/form/<int:id>/', pedido_views.novo_pedido, name='novo_pedido'),
     path('pedido/detalhes/<int:id>/', pedido_views.detalhes_pedido, name='detalhes_pedido'),
+    path('pedido/remover/<int:id>/', pedido_views.remover_pedido, name='remover_pedido'),
 
     # ITENS DO PEDIDO
     path('pedido/item/editar/<int:id>/', pedido_views.editar_item_pedido, name='editar_item_pedido'),
