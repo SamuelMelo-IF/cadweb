@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block titulo_conteudo %}Pedidos{% endblock titulo_conteudo %}
+
+{% block conteudo %}
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    <label for="{{ form.cliente.id_for_label }}" class="form-label">Cliente:</label>
+    {{ form.cliente }}
+    {{ form.cliente.errors }}
+    <button type="submit" class="btn btn-primary btn-sm mt-2">Novo Pedido</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in lista %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.cliente.nome }}</td>
+            <td>{{ item.data_pedidof }}</td>
+            <td>{{ item.get_status_display }}</td>
+            <td>
+                <a href="{% url 'detalhes_pedido' item.id %}" class="btn btn-info btn-sm">Detalhes</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Nenhum pedido cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock conteudo %}

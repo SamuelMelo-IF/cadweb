@@ -1,6 +1,5 @@
-
 from django.urls import path
-from . import views
+from . import views, pedido_views
 
 urlpatterns = [
     path('', views.index, name="index"),
@@ -27,6 +26,10 @@ urlpatterns = [
 
     # ESTOQUE
     path('produto/estoque/<int:id>/', views.ajustar_estoque, name='ajustar_estoque'),
+
+    # PEDIDO
+    path('pedido/', pedido_views.pedido, name='pedido'),
+    path('pedido/detalhes/<int:id>/', pedido_views.detalhes_pedido, name='detalhes_pedido'),
 
     # BUSCA AJAX
     path('buscar_dados/<str:modelo>/', views.buscar_dados, name='buscar_dados'),
