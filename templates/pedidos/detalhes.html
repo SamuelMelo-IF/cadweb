@@ -101,7 +101,7 @@
             <td>
                 {% if item.produto.img_base64 %}
                     <img
-                        src="data:image/png;base64,{{ item.produto.img_base64 }}"
+                        src="{{ item.produto.img_base64 }}"
                         alt="{{ item.produto.nome }}"
                         width="60"
                         height="60"
