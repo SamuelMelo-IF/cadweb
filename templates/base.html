@@ -38,7 +38,6 @@
 
 <body>
 
-    <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <div class="text-center text-white mb-3">
             <h3>Cad Web</h3>
@@ -47,10 +46,8 @@
         {% include 'menu.html' %}
     </div>
 
-    <!-- Main Content -->
     <div class="content" id="content">
 
-        <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container-fluid">
 
@@ -85,7 +82,6 @@
             </div>
         </nav>
 
-        <!-- Dashboard Content -->
         <div class="container-fluid mt-4">
 
             {% if messages %}
@@ -108,9 +104,11 @@
 
                     <div class="card card-custom">
 
+                        {% block cabecalho_conteudo %}
                         <div class="card-header card-header-custom">
                             <h5>{% block titulo_conteudo %}{% endblock titulo_conteudo %}</h5>
                         </div>
+                        {% endblock cabecalho_conteudo %}
 
                         <div class="card-body card-body-custom">
                             {% block conteudo %}{% endblock conteudo %}
@@ -124,7 +122,6 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
@@ -153,7 +150,6 @@
                 );
             });
 
-            // Inicializa cada campo de autocomplete apenas uma vez.
             $('.autocomplete').each(function() {
                 autoComplete(this);
             });
